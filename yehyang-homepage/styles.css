@@ -306,3 +306,4 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .menu-card .menu-index{font-size:.92rem;letter-spacing:.06em}
 .menu-card .menu-index b{font-size:1.2rem}
 @media(max-width:800px){.menu-card.mc-best,.menu-card.mc-top{border-top-width:3px}.menu-card.mc-best{border-top-color:#b5432f}.menu-card.mc-top{border-top-color:#c28a2c}}
+.tab-panel .tab-note{font-size:.82rem;color:#b9ab98;margin:16px 0 0}

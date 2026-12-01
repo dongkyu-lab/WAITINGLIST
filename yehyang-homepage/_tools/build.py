@@ -461,7 +461,8 @@ def course_card(c, unit='', foot_base=''):
 '''
 
 course_cards = ''.join(course_card(c) for c in COURSES)
-set_cards = ''.join(course_card(c, unit='한상') for c in SET_COURSES)
+SET_NOTE = '※ 요리 구성과 생선 크기는 계절 및 재료 수급에 따라 달라질 수 있습니다.'
+set_cards = ''.join(course_card(c, unit='한상', foot_base=SET_NOTE) for c in SET_COURSES)
 
 tabs_data = [
     ('nakgul', '낙굴 정식', '40,000원 · 판매 1위', 'course-nakgul', '목포를 대표하는 낙지탕탕이와 굴비의 만남. 활어회와 굴비, 낙지탕탕이를 함께 즐기는 상차림입니다.', ['활어회', '굴비', '낙지탕탕이']),
@@ -476,6 +477,7 @@ tab_btns = ''.join(
 tab_panels = ''.join(f'''<div class="tab-panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}"{'' if i == 0 else ' hidden'}>
 <figure><img src="assets/{img}.webp" alt="{n} 상차림" loading="lazy"></figure>
 <div><p class="eyebrow light"><span class="line"></span>HANJEONGSIK</p><h3>{n}</h3><p class="course-price">{p}</p><p>{d}</p>{chips(items)}
+{'<p class="tab-note">※ 요리 구성과 생선 크기는 계절 및 재료 수급에 따라 달라질 수 있습니다.</p>' if k.startswith('set-') else ''}
 <a class="text-link light-link" href="{NAVER_BOOK}" target="_blank" rel="noopener">{n} 예약하기 {ARROW}</a></div>
 </div>
 ''' for i, (k, n, p, img, d, items) in enumerate(tabs_data))
