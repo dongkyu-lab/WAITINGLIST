@@ -22,42 +22,42 @@ footer = src[src.index('<footer class="site-footer">'):src.index('<script src="s
 ARROW = '<span class="m-circle" aria-hidden="true">→</span>'
 
 STORY = [
-    ('01', 'hoe-flower', '꽃 모양으로 담아낸 활어회와 유부초밥', '목포 바다의<br>제철 활어회',
-     '그날 들어온 활어를 꽃 모양으로 정성껏 담아냅니다. 울금으로 지은 노란 초밥과 함께 목포 바다의 신선함을 먼저 맛보세요.'),
-    ('02', 'abalone-new', '구운 전복 요리', '남도의 별미를<br>한 접시에',
-     '전복, 낙지호롱, 홍어삼합까지. 남도의 귀한 재료를 명인의 손으로 다듬어 한 접시씩 정갈하게 올립니다.'),
-    ('03', 'course-special', '여럿이 함께 나누는 예향의 한상차림', '모두 함께 나누는<br>한 상',
-     '풍성한 찬과 정갈한 상차림. 가족 모임, 상견례, 귀한 손님 접대까지 함께 나누는 식사에 마음을 더합니다.'),
+    ('01', 'hoe-flower', '꽃 모양으로 담아낸 활어회와 유부초밥', '숙성 보리굴비와<br>제철 회',
+     '숙성 보리굴비 정식, 제철 회와 회정식. 목포의 바다를 담은 한 상을 품격 있게 구성했습니다.'),
+    ('02', 'abalone-new', '구운 전복 요리', '낙지탕탕이와<br>남도의 향토 음식',
+     '낙지탕탕이, 연포탕, 홍어삼합 등 남도의 향토 음식을 정성껏 차려냅니다.'),
+    ('03', 'course-special', '여럿이 함께 나누는 예향의 한상차림', '집밥의 정성,<br>전통 한식의 품격',
+     '풍부한 찬을 채운 정갈한 한식 상차림. 접대, 가족 모임, 상견례 등 품격 있는 자리를 정성을 다해 모시겠습니다.'),
 ]
 
 SCENES = [
-    ('course-nakgul', '정식', '목포식 굴비 정식부터 낙굴 정식까지',
-     '점심 특선 목포식 굴비 정식(1인 20,000원), 명품 정식·떡갈비랑 굴비랑(1인 30,000원), 판매 1위 낙굴 정식(1인 40,000원).',
-     ['2만 · 3만 · 4만 원', '점심 특선', '판매 1위 낙굴 정식'], 'menu.html#courses'),
-    ('hongsam-samhap', '홍삼 정식', '홍어삼합에 낙지, 회와 보리굴비까지',
-     '목포의 대표 음식 홍어삼합과 낙지, 활어회와 초밥, 큼직한 보리굴비를 한 번에 즐기는 가장 풍성한 정식입니다. 1인 50,000원.',
-     ['1인 50,000원', '만족도 1위', '홍어삼합'], 'menu.html#hongsam'),
-    ('course-special', '코스 정식', '함께 나누는 회 한정식 코스',
-     '활어회를 중심으로 지역 특산물과 제철 음식을 한 상 가득. 예향 정식 3~4인 160,000원, 특별한 제철 메뉴가 더해진 예향 특정식 4~5인 200,000원.',
-     ['한상 160,000원', '한상 200,000원', '상견례 · 모임'], 'menu.html#set-courses'),
-    ('dosirak', '프리미엄 도시락', '정성 가득한 한 상을 도시락에',
-     '보리굴비, 낙지호롱, 수제 떡갈비를 한 도시락에 담았습니다. 행사·모임 도시락은 전화로 주문해 주세요. 1개 20,000원.',
-     ['1개 20,000원', '단체 주문', '포장'], 'menu.html#dosirak'),
+    ('course-nakgul', '정식', '목포식 굴비정식부터 낙굴 정식까지',
+     '점심특선 목포식 굴비정식(20,000원), 명품 굴비 · 수제 떡갈비 정식(30,000원), 낙지탕탕이와 굴비가 만나는 낙굴 정식(40,000원).',
+     ['20,000원 · 30,000원 · 40,000원', '점심특선', '명품 굴비 BEST'], 'menu.html#courses'),
+    ('hongsam-samhap', '홍삼 정식', '홍어삼합과 낙지, 회·초밥·굴비',
+     '홍어삼합과 낙지, 회·초밥·굴비를 한 번에 즐기는 구성입니다. 50,000원.',
+     ['50,000원', '홍어삼합', '대표 메뉴'], 'menu.html#hongsam'),
+    ('course-special', '코스 정식', '활어회 중심의 회 한정식',
+     '활어회를 중심으로 지역 특산물과 제철 음식으로 한상 차려진 예향정식(3인~4인 160,000원), 특별한 제철 메뉴들이 추가된 예향특정식(4인~5인 200,000원).',
+     ['한상 160,000원', '한상 200,000원', '회 한정식'], 'menu.html#set-courses'),
+    ('dosirak', '프리미엄 도시락', '목포의 별미를 한 번에',
+     '고소한 보리굴비, 쫄깃한 낙지호롱, 육즙 가득 수제 떡갈비까지 담은 목포 프리미엄 한정식 도시락. 20,000원.',
+     ['20,000원', '신규', '포장'], 'menu.html#dosirak'),
 ]
 
 SPACES = [
-    ('store-front', '예향 외관', '평화광장 바로 앞', '목포시 평화로 40. Since 1969 간판을 찾아오세요.', 'visit.html'),
-    ('store-setting', '단체석', '최대 90명까지', '회식·단체 모임을 위한 넓은 자리를 준비합니다.', 'space.html'),
-    ('store-room', '개별 룸', '룸 · 별실 12실', '상견례와 접대를 위한 조용한 개별 룸.', 'space.html'),
-    ('hoe-flower-wide', '상견례', '두 가족의 첫 만남', '격식을 갖춘 상차림과 조용한 룸으로 준비합니다.', 'gathering.html#meeting'),
+    ('store-front', '예향 외관', '평화광장 1분 거리', '전남 목포시 평화로 40. 네이버 지도에서 ‘목포 예향’을 검색하세요.', 'visit.html'),
+    ('store-setting', '단체석', '최대 90명까지', '단체 이용 가능, 최소 2명부터 최대 90명까지.', 'space.html'),
+    ('store-room', '룸', '최소 2명 ~ 최대 90명', '상견례와 접대를 위한 룸을 갖추고 있습니다.', 'space.html'),
+    ('hoe-flower-wide', '상견례', '두 가족의 첫 만남', '품격 있는 자리를 정성을 다해 모시겠습니다.', 'gathering.html#meeting'),
     ('scallop-samhap', '접대 · 회식', '품격 있는 자리', '홍어삼합과 활어회로 목포의 맛을 소개하세요.', 'gathering.html#business'),
 ]
 
 FAQ = [
-    ('단체 모임도 예약할 수 있나요?', f'네. 룸·별실 12실과 단체석이 있어 2명부터 최대 90명까지 이용하실 수 있습니다. 예상 인원과 날짜를 전화({TEL})로 알려주시면 메뉴와 자리를 상담해 드립니다.'),
-    ('주차는 어디에 하나요?', '매장에서 도보 1분 거리의 평화광장 무료 공영주차장을 이용해 주세요.'),
-    ('영업시간과 브레이크타임은 어떻게 되나요?', '매일 11:00 – 21:00 영업하며, 브레이크타임은 14:30 – 17:00, 라스트오더는 20:00입니다. 명절 당일 휴무는 예향 소식에서 안내드립니다.'),
-    ('아이 또는 어르신과 함께 방문해도 되나요?', '유아 의자가 준비되어 있고, 출입구와 좌석 모두 휠체어 이용이 가능합니다. 필요하신 사항은 예약 시 말씀해 주세요.'),
+    ('단체 모임도 예약할 수 있나요?', f'네. 단체 이용이 가능하며, 룸과 단체석 모두 최소 2명부터 최대 90명까지 이용하실 수 있습니다. 예상 인원과 날짜를 전화({TEL})로 알려주시면 상담해 드립니다.'),
+    ('주차는 어디에 하나요?', '매장 1분 거리의 목포 평화광장 무료 공영 주차장을 이용하시면 됩니다.'),
+    ('영업시간과 브레이크타임은 어떻게 되나요?', '매일 11:00에 영업을 시작하며 21:00까지 운영합니다. 브레이크타임은 14:30 – 17:00, 라스트오더는 20:00입니다. 명절 당일 휴무는 예향 소식에서 안내합니다.'),
+    ('아이와 함께 방문해도 되나요?', '유아의자가 있고, 출입구와 좌석 모두 휠체어 이용이 가능합니다. 반려동물은 동반하실 수 없습니다.'),
 ]
 
 story_imgs = ''.join(
@@ -97,7 +97,7 @@ main = f'''<main id="main">
 <div class="wrap m-hero-content">
 <p class="eyebrow light"><span class="line"></span>MOKPO · NAMDO DINING<span class="m-hide-sm"> · SINCE 1969</span></p>
 <h1 id="m-hero-title"><span class="m-line"><span>한 상에 담아낸</span></span><span class="m-line"><span><em>목포의 깊은 맛</em></span></span></h1>
-<p class="m-hero-lead">바다의 풍미를 품은 남도 한정식. 평화광장에서 특별한 식사 한 끼를 만나보세요.</p>
+<p class="m-hero-lead">남도의 맛과 멋, 목포의 바다를 담은 한 상. 평화광장에서 특별한 식사 한 끼를 만나보세요.</p>
 <div class="m-hero-actions">
 <a class="button primary" href="tel:{TEL}">전화로 예약하기</a>
 <a class="text-link light-link" href="#m-essence">예향 알아보기 <span aria-hidden="true">↓</span></a>
@@ -114,8 +114,8 @@ main = f'''<main id="main">
 <div class="wrap">
 <p class="eyebrow reveal"><span class="line"></span>OUR ESSENCE</p>
 <h2 class="reveal">남도 한정식의 변하지 않는 공식</h2>
-<p class="m-formula reveal"><span>목포의 바다</span><i aria-hidden="true">+</i><span>명인의 정성</span></p>
-<p class="m-essence-lead reveal">좋은 재료를 고르고, 정성으로 차려냅니다.<br>1969년부터 이어온 목포식 한정식, 예향입니다.</p>
+<p class="m-formula reveal"><span>집밥의 정성</span><i aria-hidden="true">+</i><span>전통 한식의 품격</span></p>
+<p class="m-essence-lead reveal">전라남도와 목포시가 인증한 남도음식명가와 으뜸맛집,<br>국내 1호 보리굴비 명장이 지킨 조리 철학을 한 상에 담았습니다.</p>
 </div>
 </section>
 
@@ -132,7 +132,7 @@ main = f'''<main id="main">
 <section class="m-signature-intro">
 <div class="wrap">
 <p class="eyebrow reveal"><span class="line"></span>SIGNATURE MENU</p>
-<h2 class="reveal"><span>점심 특선부터 코스 정식까지,</span><span>예향의 <em>대표 한 상</em></span></h2>
+<h2 class="reveal"><span>점심특선부터 코스 정식까지,</span><span>예향의 <em>대표 한 상</em></span></h2>
 </div>
 </section>
 
@@ -140,7 +140,7 @@ main = f'''<main id="main">
 <div class="m-scene-sticky">
 <div class="m-scene-visual">{scene_imgs}</div>
 <div class="m-scene-dim"></div>
-<p class="m-scene-statement">가볍게 즐기는 점심부터<br>귀한 손님을 모시는 날까지,<br>자리에 맞는 한 상을 준비합니다.</p>
+<p class="m-scene-statement">점심특선부터 회 한정식까지,<br>접대 · 가족 모임 · 상견례에<br>맞는 한 상을 준비합니다.</p>
 <div class="m-cards">{scene_cards}</div>
 <div class="m-progress" aria-hidden="true"><i></i></div>
 </div>
@@ -150,13 +150,13 @@ main = f'''<main id="main">
 <div class="wrap">
 <div class="section-heading">
 <div><p class="eyebrow reveal"><span class="line"></span>AWARDS &amp; HONORS</p><h2 class="reveal">대한민국이 인정한 한&nbsp;상</h2></div>
-<p class="reveal">목포음식 제18호 명인 · 한국음식명장 · 대한민국 한식대가</p>
+<p class="reveal">남도음식명가 · 전남·목포 으뜸맛집 · 식약처 위생등급 3개(최고등급)</p>
 </div>
 <div class="m-stats">
-<article class="reveal"><strong><span data-count="18">18</span><small>호</small></strong><p>목포음식 명인 인증</p></article>
 <article class="reveal"><strong><span data-count="12">12</span><small>년 연속</small></strong><p>남도음식명가 선정</p></article>
-<article class="reveal"><strong><span data-count="5">5</span><small>회</small></strong><p>대상 수상 (2022–2026)</p></article>
-<article class="reveal"><strong><span data-count="90">90</span><small>석</small></strong><p>룸 · 별실 12실 포함</p></article>
+<article class="reveal"><strong><span data-count="1">1</span><small>호</small></strong><p>국내 보리굴비 명장</p></article>
+<article class="reveal"><strong><span data-count="3">3</span><small>개</small></strong><p>식약처 위생등급 (최고등급)</p></article>
+<article class="reveal"><strong><span data-count="90">90</span><small>명</small></strong><p>룸 · 단체석 최대 이용 인원</p></article>
 </div>
 <a class="text-link m-record-link reveal" href="about.html#awards">수상 · 인증 경력 전체 보기 <span aria-hidden="true">→</span></a>
 </div>
