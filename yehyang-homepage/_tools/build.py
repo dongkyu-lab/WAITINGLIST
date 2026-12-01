@@ -52,7 +52,7 @@ def head(title, desc, path, extra_head=''):
 <meta property="og:image" content="{SITE}/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="예향한정식 한상차림">
+<meta property="og:image:alt" content="목포식 한정식 예향 간판">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE}/assets/og-image.jpg">
@@ -147,7 +147,7 @@ def page(fname, title, desc, body, current=None, extra_head='', extra_scripts=''
 
 # ------------------------------------------------------------------ 데이터
 COURSES = [
-    dict(id='gulbi', tier='점심특선', rank='대표', name='목포식 굴비정식', price='20,000', img='table-gulbi-horong',
+    dict(id='gulbi', tier='대표 메뉴', rank='점심특선', name='목포식 굴비정식', price='20,000', img='gulbi-solo',
          desc='정갈하게 차려진 스끼와 개인찬에 해풍에 맛 들인 굴비 정식입니다.',
          items=['스끼', '개인찬', '굴비'], foot='※ 점심특선 메뉴입니다.'),
     dict(id='myeongpum', tier='대표 메뉴', rank='BEST', name='명품 굴비', price='30,000', img='hoe-flower',
@@ -156,23 +156,22 @@ COURSES = [
     dict(id='tteokgalbi', tier='대표 메뉴', rank='', name='수제 떡갈비 정식', price='30,000', img='tteokgalbi',
          desc='수제 떡갈비와 굴비, 초밥, 스끼가 함께 나오는 정성 가득한 한상 정식입니다.',
          items=['수제 떡갈비', '굴비', '초밥', '스끼']),
-    dict(id='nakgul', tier='대표 메뉴', rank='', name='낙굴 정식', price='40,000', img='course-nakgul',
+    dict(id='nakgul', tier='대표 메뉴', rank='판매 1위', name='낙굴 정식', price='40,000', img='course-nakgul',
          desc='목포를 대표하는 낙지탕탕이와 굴비의 만남. 활어회와 굴비, 낙지탕탕이를 함께 즐기는, 예향이 최근 강력 추천하는 상차림입니다.',
          items=['활어회', '굴비', '낙지탕탕이']),
-    dict(id='hongsam', tier='대표 메뉴', rank='', name='홍삼 정식', price='50,000', img='hongsam-samhap',
+    dict(id='hongsam', tier='대표 메뉴', rank='만족도 1위', name='홍삼 정식', price='50,000', img='hongsam-samhap',
          desc='홍어삼합과 낙지, 회·초밥·굴비를 한 번에 즐기는 구성입니다.',
          items=['홍어삼합', '낙지', '회', '초밥', '굴비']),
 ]
 
 SET_COURSES = [
     dict(id='set-yehyang', tier='예향정식 · 회 한정식', rank='3인~4인', name='예향정식', price='160,000', img='course-special',
-         desc='활어회를 중심으로 지역 특산물과 제철 음식으로 한상 차려진 회 한정식입니다. 자신 있게 추천드립니다.',
-         items=['활어회', '지역 특산물', '제철 음식']),
+         desc='활어회를 중심으로 지역 특산물과 제철 음식으로 한상 차려진 회 한정식입니다.',
+         items=['활어회', '해산물 모둠', '초밥', '낙지', '홍어삼합', '수제 떡갈비', '모둠전', '굴비 1마리 (구이)', '식사']),
     dict(id='set-special', tier='예향특정식 · 회 한정식', rank='4인~5인', name='예향특정식', price='200,000', img='abalone-new',
-         desc='업그레이드된 회 정식 메뉴로, 특별한 제철 메뉴들이 추가되어 한상 가득 차려집니다.',
-         items=['활어회', '지역 특산물', '제철 음식', '특별 제철 메뉴']),
+         desc='예향정식을 업그레이드한 한상으로, 전복구이와 돔 구이가 더해집니다. 귀한 손님 접대에 추천드리는 한상입니다.',
+         items=['활어회', '제철 해산물 모둠', '초밥', '낙지', '홍어삼합', '수제 떡갈비', '모둠전', '전복구이', '굴비 1마리 (돔 구이)', '식사']),
 ]
-
 
 
 
@@ -246,11 +245,11 @@ home = f'''<section class="hero" aria-labelledby="hero-title">
 <p>한 끼를 풍성하게 채우는 목포의 맛</p>
 </div>
 <div class="menu-grid">
-<article class="menu-card"><span class="menu-index">01 · 점심특선</span><div class="menu-icon fish-icon" aria-hidden="true">魚</div><h3>목포식 굴비정식</h3><p>정갈한 스끼와 개인찬, 해풍에 맛 들인 굴비</p><p class="menu-price">20,000원</p></article>
-<article class="menu-card"><span class="menu-index">02 · BEST</span><div class="menu-icon" aria-hidden="true">品</div><h3>명품 굴비</h3><p>회 · 초밥 · 굴비 · 스끼</p><p class="menu-price">30,000원</p></article>
-<article class="menu-card"><span class="menu-index">03 · 대표</span><div class="menu-icon" aria-hidden="true">珍</div><h3>낙굴 정식</h3><p>활어회 · 굴비 · 낙지탕탕이</p><p class="menu-price">40,000원</p></article>
+<article class="menu-card mc-lunch"><span class="menu-index"><b>01</b> 점심특선</span><div class="menu-icon fish-icon" aria-hidden="true">魚</div><h3>목포식 굴비정식</h3><p>정갈한 스끼와 개인찬, 해풍에 맛 들인 굴비</p><p class="menu-price">20,000원</p></article>
+<article class="menu-card mc-best"><span class="menu-index"><b>02</b> 만족도 1위</span><div class="menu-icon" aria-hidden="true">特</div><h3>홍삼 정식</h3><p>홍어삼합 · 낙지 · 회 · 초밥 · 굴비</p><p class="menu-price">50,000원</p></article>
+<article class="menu-card mc-top"><span class="menu-index"><b>03</b> 판매 1위</span><div class="menu-icon" aria-hidden="true">珍</div><h3>낙굴 정식</h3><p>활어회 · 굴비 · 낙지탕탕이</p><p class="menu-price">40,000원</p></article>
 </div>
-<p class="menu-note">수제 떡갈비 정식(30,000원), 홍삼 정식(50,000원), 예향정식(160,000원) · 예향특정식(200,000원)과 홍어삼합 등 단품 요리는 <a href="menu.html">전체 메뉴</a>에서 확인하세요.</p>
+<p class="menu-note">명품 굴비 · 수제 떡갈비 정식(30,000원), 예향정식(160,000원) · 예향특정식(200,000원)과 홍어삼합 등 단품 요리는 <a href="menu.html">전체 메뉴</a>에서 확인하세요.</p>
 </div>
 </section>
 
@@ -445,7 +444,8 @@ page('about.html', f'예향 이야기 · 남도음식명가 | {NAME}',
 
 # ------------------------------------------------------------------ MENU
 def course_card(c, unit='', foot_base=''):
-    rank = f'<span class="rank-badge">{c["rank"]}</span>' if c['rank'] else ''
+    RC = {'점심특선': ' r-lunch', '만족도 1위': ' r-best', '판매 1위': ' r-top'}
+    rank = f'<span class="rank-badge{RC.get(c["rank"], "")}">{c["rank"]}</span>' if c['rank'] else ''
     fish = f" <small>({c['fish']})</small>" if c.get('fish') else ''
     return f'''<article class="course-card" id="{c['id']}">
 <figure><img src="assets/{c['img']}.webp" alt="{c['name']}" loading="lazy"></figure>
@@ -464,11 +464,11 @@ course_cards = ''.join(course_card(c) for c in COURSES)
 set_cards = ''.join(course_card(c, unit='한상') for c in SET_COURSES)
 
 tabs_data = [
-    ('nakgul', '낙굴 정식', '40,000원', 'course-nakgul', '목포를 대표하는 낙지탕탕이와 굴비의 만남. 활어회와 굴비, 낙지탕탕이를 함께 즐기는 상차림입니다.', ['활어회', '굴비', '낙지탕탕이']),
-    ('gulbi', '목포식 굴비정식', '20,000원 · 점심특선', 'table-gulbi-horong', '정갈하게 차려진 스끼와 개인찬에 해풍에 맛 들인 굴비 정식입니다.', ['스끼', '개인찬', '굴비']),
+    ('nakgul', '낙굴 정식', '40,000원 · 판매 1위', 'course-nakgul', '목포를 대표하는 낙지탕탕이와 굴비의 만남. 활어회와 굴비, 낙지탕탕이를 함께 즐기는 상차림입니다.', ['활어회', '굴비', '낙지탕탕이']),
+    ('gulbi', '목포식 굴비정식', '20,000원 · 점심특선', 'gulbi-solo', '정갈하게 차려진 스끼와 개인찬에 해풍에 맛 들인 굴비 정식입니다.', ['스끼', '개인찬', '굴비']),
     ('myeongpum', '명품 굴비', '30,000원 · BEST', 'hoe-flower', '신선한 회와 초밥, 굴비와 다양한 스끼가 함께 나오는 정성 가득한 한상 정식입니다.', ['회', '초밥', '굴비', '스끼']),
-    ('set-yehyang', '예향정식', '3인~4인 160,000원', 'course-special', '활어회를 중심으로 지역 특산물과 제철 음식으로 한상 차려진 회 한정식입니다.', ['활어회', '지역 특산물', '제철 음식']),
-    ('set-special', '예향특정식', '4인~5인 200,000원', 'abalone-new', '업그레이드된 회 정식 메뉴로, 특별한 제철 메뉴들이 추가되어 한상 가득 차려집니다.', ['활어회', '지역 특산물', '제철 음식', '특별 제철 메뉴']),
+    ('set-yehyang', '예향정식', '3인~4인 160,000원', 'course-special', '활어회를 중심으로 지역 특산물과 제철 음식으로 한상 차려진 회 한정식입니다.', ['활어회', '해산물 모둠', '초밥', '낙지', '홍어삼합', '수제 떡갈비', '모둠전', '굴비 1마리 (구이)', '식사']),
+    ('set-special', '예향특정식', '4인~5인 200,000원', 'abalone-new', '예향정식을 업그레이드한 한상으로, 전복구이와 돔 구이가 더해집니다. 귀한 손님 접대에 추천드리는 한상입니다.', ['활어회', '제철 해산물 모둠', '초밥', '낙지', '홍어삼합', '수제 떡갈비', '모둠전', '전복구이', '굴비 1마리 (돔 구이)', '식사']),
 ]
 tab_btns = ''.join(
     f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{n}</button>'
@@ -550,7 +550,7 @@ menu = inner_hero('menu-hero', 'OUR MENU', '메뉴 안내', '정갈한 한 상�
 </section>
 
 <div class="source-note">
-<p>메뉴 항목과 가격은 매장 사정에 따라 달라질 수 있습니다. 콜키지 가능 (병당 2만원, 최대 2병).</p>
+<p>요리 구성과 생선 크기는 계절 및 재료 수급에 따라 달라질 수 있습니다. 메뉴 항목과 가격은 매장 사정에 따라 달라질 수 있습니다. 콜키지 가능 (병당 2만원, 최대 2병).</p>
 <a class="button dark" href="{NAVER_PLACE}" target="_blank" rel="noopener">네이버 플레이스 메뉴 보기</a>
 </div>
 
@@ -704,14 +704,14 @@ page('gathering.html', f'모임 안내 · 상견례·가족 모임·회식 | {NA
 # ------------------------------------------------------------------ NEWS
 NEWS = [
     ('2026.11.06', 'NEW', '목포 프리미엄 한정식 도시락 새롭게 출시!', '정성 가득한 한 상을 도시락에 담았습니다. 고소하고 깊은 풍미의 보리굴비, 쫄깃한 식감이 매력적인 낙지호롱, 육즙 가득한 수제 떡갈비까지 세 가지 특별한 메인 요리를 하나의 도시락에 담았습니다. 소중한 분들과 함께하는 식사부터 각종 모임, 행사 도시락까지 즐겨보세요.', 'dosirak'),
-    ('2026.10.28', 'NEWS', '제31회 남도음식문화큰잔치 목포 대표 예향한정식', '목포 예향한정식이 제31회 남도음식문화큰잔치 시군구 목포시 대표 남도음식으로 참여하였습니다.', 'course-special'),
+    ('2026.10.28', 'NEWS', '제31회 남도음식문화큰잔치 목포 대표 예향한정식', '목포 예향한정식이 제31회 남도음식문화큰잔치 시군구 목포시 대표 남도음식으로 참여하였습니다.', 'news-festival'),
     ('2026.06.05', 'AWARD', '2026 국제요리대회 장관상 수상', '목포 예향이 2026 대한민국 국제요리 &amp; 제과 경연대회에서 농림축산식품부 장관상을 수상하였습니다. 앞으로도 좋은 식재료와 정성 어린 음식으로 보답하겠습니다.', 'chef-award'),
     ('2026.06.05', 'NOTICE', '고유가 피해지원금 사용 가능합니다', '목포 예향에서는 고유가 피해지원금 사용이 가능합니다. 지원금 사용 가능 기간 내 방문하셔서 정성 가득한 한정식과 함께 든든한 식사 즐겨보세요. 자세한 사항은 매장으로 문의 부탁드립니다.', None),
     ('2026.02.05', 'NOTICE', '설날 당일 하루 휴무 안내', '설날 당일인 2월 17일(화)은 하루 휴무로 운영되었습니다. 연휴 전·후에는 정상 영업했습니다.', None),
 ]
 news_items = ''.join(f'''<li class="news-item">
 <div class="news-meta"><time datetime="{d.replace('.', '-')}">{d}</time><span class="news-tag">{t}</span></div>
-<div><h3>{h}</h3><p>{b}</p></div>
+<div><h3>{h}</h3><p>{b}</p>{'<video class="news-video" controls playsinline preload="none" poster="assets/video/festival-poster.webp"><source src="assets/video/festival.mp4" type="video/mp4"></video><p class="news-video-cap">전시 부스 영상 (소리 있음)</p>' if img == 'news-festival' else ''}</div>
 {f'<figure><img src="assets/{img}.webp" alt="" loading="lazy"></figure>' if img else '<div></div>'}
 </li>''' for d, t, h, b, img in NEWS)
 news = inner_hero('news-hero', 'NEWS &amp; NOTICE', '예향 소식', '새 메뉴와 이벤트, 휴무 안내를 전해드립니다.') + f'''

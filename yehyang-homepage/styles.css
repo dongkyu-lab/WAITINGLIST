@@ -291,3 +291,18 @@ body{word-break:keep-all;overflow-wrap:break-word}
  .honor-cols{grid-template-columns:1fr;gap:14px}
  .honor-cols>div{padding:22px 20px 16px}
 }
+/* 대표 음식 순위 강조 */
+.menu-card{border-top:3px solid transparent}
+.menu-card .menu-index{display:flex;align-items:center;gap:8px;font-weight:700}
+.menu-card .menu-index b{font-family:'Noto Serif KR',serif;font-size:1.05rem;font-weight:600}
+.mc-lunch{border-top-color:#5b7f4e}.mc-lunch .menu-index,.mc-lunch .menu-icon{color:#4f7344}
+.mc-best{border-top-color:#b5432f}.mc-best .menu-index,.mc-best .menu-icon{color:#b5432f}
+.mc-top{border-top-color:#c28a2c}.mc-top .menu-index,.mc-top .menu-icon{color:#a8741c}
+.rank-badge.r-lunch{background:#5b7f4e}.rank-badge.r-best{background:#b5432f}.rank-badge.r-top{background:#c28a2c}
+/* 소식 영상 */
+.news-video{display:block;width:100%;max-width:300px;aspect-ratio:9/16;margin-top:18px;background:#2b2622;border:1px solid var(--line)}
+.news-video-cap{font-size:.8rem!important;color:#857c71!important;margin-top:6px}
+@media(max-width:800px){.news-video{max-width:240px}}
+.menu-card .menu-index{font-size:.92rem;letter-spacing:.06em}
+.menu-card .menu-index b{font-size:1.2rem}
+@media(max-width:800px){.menu-card.mc-best,.menu-card.mc-top{border-top-width:3px}.menu-card.mc-best{border-top-color:#b5432f}.menu-card.mc-top{border-top-color:#c28a2c}}
