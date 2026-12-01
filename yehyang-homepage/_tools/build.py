@@ -49,13 +49,13 @@ def head(title, desc, path, extra_head=''):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}/{'' if path == 'index.html' else path}">
-<meta property="og:image" content="{SITE}/assets/og-image.jpg">
+<meta property="og:image" content="{SITE}/assets/og-store-1201.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="손님들이 찾아온 목포식 한정식 예향 매장 앞">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE}/assets/og-image.jpg">
+<meta name="twitter:image" content="{SITE}/assets/og-store-1201.jpg">
 <link rel="canonical" href="{SITE}/{'' if path == 'index.html' else path}">
 <meta name="theme-color" content="#322e29">
 <link rel="icon" type="image/png" href="assets/favicon.png">
