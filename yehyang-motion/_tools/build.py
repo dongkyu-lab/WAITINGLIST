@@ -549,7 +549,7 @@ menu = inner_hero('menu-hero', 'OUR MENU', '메뉴 안내', '정갈한 한 상�
 <div class="course-top"><span class="course-tier">DELIVERY</span><span class="rank-badge">택배</span></div>
 <h3>3분 간편 영광 찐 보리굴비</h3>
 <p class="course-price"><a href="tel:{TEL}">전화 주문</a></p>
-<p class="course-desc">목포 예향 회 정식 주인장이 판매하는, 밥 한 공기 뚝딱 보리굴비. 집에서도 간편하게 즐기는 보리굴비를 택배로 보내드립니다.</p>
+<p class="course-desc">목포 예향 한정식 주인장이 판매하는, 밥 한 공기 뚝딱 보리굴비. 집에서도 간편하게 즐기는 보리굴비를 택배로 보내드립니다.</p>
 <p class="course-foot">주문은 전화(061-262-9595)로 받습니다.</p>
 </div>
 </article>
