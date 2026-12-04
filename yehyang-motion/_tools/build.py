@@ -153,17 +153,17 @@ COURSES = [
          desc='정갈하게 차려진 스끼와 개인찬에 해풍에 맛 들인 굴비 정식입니다.',
          items=['스끼', '개인찬', '굴비 (小)'], foot='※ 점심특선 메뉴입니다.'),
     dict(id='myeongpum', tier='BEST 메뉴', rank='만족도 1위', name='명품굴비정식', price='30,000', img='hoe-flower',
-         desc='신선한 회와 초밥, 굴비와 다양한 스끼가 함께 나오는 정성 가득한 한상 정식입니다.',
-         items=['회', '초밥', '굴비 (大)', '스끼']),
+         desc='신선한 활어회와 초밥, 굴비와 다양한 스끼, 간장게장이 함께 나오는 정성 가득한 한상 정식입니다.',
+         items=['활어회', '초밥', '굴비 (大)', '스끼', '간장게장']),
     dict(id='tteokgalbi', tier='대표 메뉴', rank='', name='수제 떡갈비 정식', price='30,000', img='tteokgalbi',
-         desc='수제 떡갈비와 굴비, 초밥, 스끼가 함께 나오는 정성 가득한 한상 정식입니다.',
-         items=['수제 떡갈비', '굴비 (大)', '초밥', '스끼']),
+         desc='수제 떡갈비와 굴비, 초밥, 스끼, 간장게장이 함께 나오는 정성 가득한 한상 정식입니다.',
+         items=['수제 떡갈비', '굴비 (大)', '초밥', '스끼', '간장게장']),
     dict(id='nakgul', tier='대표 메뉴', rank='판매 1위', name='낙굴 정식', price='40,000', img='course-nakgul',
-         desc='목포를 대표하는 낙지와 굴비의 만남. 활어회와 굴비에 낙지탕탕이 또는 낙지호롱 중 하나를 골라 즐기는 상차림입니다.',
-         items=['활어회', '굴비 (大)', '낙지탕탕이 / 낙지호롱 (택1)']),
+         desc='목포를 대표하는 낙지와 굴비의 만남. 활어회와 굴비, 초밥, 스끼, 간장게장에 낙지탕탕이 또는 낙지호롱 중 하나를 골라 즐기는 상차림입니다.',
+         items=['활어회', '굴비 (大)', '낙지탕탕이 / 낙지호롱 (택1)', '초밥', '스끼', '간장게장']),
     dict(id='hongsam', tier='대표 메뉴', rank='', name='홍삼 정식', price='50,000', img='hongsam-samhap',
-         desc='홍어삼합과 낙지, 회·초밥·굴비를 한 번에 즐기는 구성입니다.',
-         items=['홍어삼합', '낙지', '회', '초밥', '굴비 (大)']),
+         desc='홍어삼합과 낙지, 활어회·초밥·굴비에 스끼와 간장게장까지 한 번에 즐기는 구성입니다.',
+         items=['홍어삼합', '낙지', '활어회', '초밥', '굴비 (大)', '스끼', '간장게장']),
 ]
 
 SET_COURSES = [
@@ -465,9 +465,9 @@ SET_NOTE = '※ 요리 구성과 생선 크기는 계절 및 재료 수급에 �
 set_cards = ''.join(course_card(c, unit='한상', foot_base=SET_NOTE) for c in SET_COURSES)
 
 tabs_data = [
-    ('nakgul', '낙굴 정식', '40,000원 · 판매 1위', 'course-nakgul', '목포를 대표하는 낙지와 굴비의 만남. 활어회와 굴비에 낙지탕탕이 또는 낙지호롱 중 하나를 골라 즐기는 상차림입니다.', ['활어회', '굴비 (大)', '낙지탕탕이 / 낙지호롱 (택1)']),
+    ('nakgul', '낙굴 정식', '40,000원 · 판매 1위', 'course-nakgul', '목포를 대표하는 낙지와 굴비의 만남. 활어회와 굴비, 초밥, 스끼, 간장게장에 낙지탕탕이 또는 낙지호롱 중 하나를 골라 즐기는 상차림입니다.', ['활어회', '굴비 (大)', '낙지탕탕이 / 낙지호롱 (택1)', '초밥', '스끼', '간장게장']),
     ('gulbi', '목포식 굴비정식', '20,000원 · 점심특선', 'gulbi-solo', '정갈하게 차려진 스끼와 개인찬에 해풍에 맛 들인 굴비 정식입니다.', ['스끼', '개인찬', '굴비 (小)']),
-    ('myeongpum', '명품굴비정식', '30,000원 · 만족도 1위', 'hoe-flower', '신선한 회와 초밥, 굴비와 다양한 스끼가 함께 나오는 정성 가득한 한상 정식입니다.', ['회', '초밥', '굴비 (大)', '스끼']),
+    ('myeongpum', '명품굴비정식', '30,000원 · 만족도 1위', 'hoe-flower', '신선한 활어회와 초밥, 굴비와 다양한 스끼, 간장게장이 함께 나오는 정성 가득한 한상 정식입니다.', ['활어회', '초밥', '굴비 (大)', '스끼', '간장게장']),
     ('set-yehyang', '예향정식', '3인~4인 160,000원 · 4인~5인 200,000원', 'course-special', '활어회를 중심으로 지역 특산물과 제철 음식으로 한상 차려진 회 한정식입니다. 4인~5인 상은 기본 구성에 전복구이가 추가됩니다.', ['활어회', '해산물 모둠', '초밥', '낙지', '홍어삼합', '수제 떡갈비', '모둠전', '전복구이', '굴비 1마리', '생선구이', '식사']),
 ]
 tab_btns = ''.join(
@@ -509,9 +509,9 @@ menu = inner_hero('menu-hero', 'OUR MENU', '메뉴 안내', '정갈한 한 상�
 <section class="price-section" id="single">
 <div class="price-title">{eyebrow('À LA CARTE')}<h2>예향 단품 요리</h2><p>한 상에 더하는 목포의 별미</p></div>
 <ul class="price-list">
+<li class="price-row"><strong>낙지탕탕이 <span class="menu-badge">목포 대표 메뉴</span><span class="sub">청양고추 + 마늘 + 낙지 + 참기름의 조합으로 이뤄낸 맛</span></strong><span class="price">60,000원</span></li>
+<li class="price-row"><strong>낙지호롱이 (단품) <span class="menu-badge">목포 대표 메뉴</span><span class="sub">매콤한 양념 낙지를 젓가락에 돌돌 말아 불에 직접 구워낸, 불맛 가득한 낙지호롱이</span></strong><span class="price">60,000원</span></li>
 <li class="price-row"><strong>홍어삼합 <span class="menu-badge">목포 대표 메뉴</span><span class="sub">국내산 홍어와 국내산 삼겹살, 숙성된 묵은지를 곁들여 먹는 홍어삼합</span></strong><span class="price">60,000원</span></li>
-<li class="price-row"><strong>낙지탕탕이<span class="sub">청양고추 + 마늘 + 낙지 + 참기름의 조합으로 이뤄낸 맛</span></strong><span class="price">60,000원</span></li>
-<li class="price-row"><strong>낙지호롱이 (단품)<span class="sub">매콤한 양념 낙지를 젓가락에 돌돌 말은 낙지호롱이</span></strong><span class="price">60,000원</span></li>
 <li class="price-row"><strong>연포탕<span class="sub">예향한정식만의 비법이 숨어 있는 진한 맛</span></strong><span class="price">40,000원</span></li>
 </ul>
 </section>
