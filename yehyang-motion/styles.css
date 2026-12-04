@@ -310,3 +310,6 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .course-body .course-price+.course-price{margin-top:-6px}
 .course-extra{font-size:.9rem;color:#5d554c;background:#f5f1e9;border-left:3px solid #965b45;padding:10px 14px;line-height:1.65}
 .course-extra b{color:#6f4737}
+.set-label{font-size:.82rem!important;font-weight:700;color:#6f4737!important;margin:6px 0 -4px}
+.chips li.hl{background:#965b45;border-color:#965b45;color:#fff}
+.tab-panel .chips li.hl{background:#e3c598;border-color:#e3c598;color:#2b2622}

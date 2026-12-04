@@ -130,12 +130,12 @@ def inner_hero(cls, eb, title, sub):
 '''
 
 
-def chips(items):
+def chips(items, hl=None):
     out = []
     for i, it in enumerate(items):
         if i:
             out.append('<li class="plus" aria-hidden="true">+</li>')
-        out.append(f'<li>{it}</li>')
+        out.append(f'<li class="hl">{it}</li>' if it == hl else f'<li>{it}</li>')
     return '<ul class="chips">' + ''.join(out) + '</ul>'
 
 
@@ -149,27 +149,26 @@ def page(fname, title, desc, body, current=None, extra_head='', extra_scripts=''
 COURSES = [
     dict(id='gulbi', tier='대표 메뉴', rank='점심특선', name='목포식 굴비정식', price='20,000', img='gulbi-solo',
          desc='정갈하게 차려진 스끼와 개인찬에 해풍에 맛 들인 굴비 정식입니다.',
-         items=['스끼', '개인찬', '굴비 (소)'], foot='※ 점심특선 메뉴입니다.'),
-    dict(id='myeongpum', tier='BEST 메뉴', rank='만족도 1위', name='명품 정식', price='30,000', img='hoe-flower',
+         items=['스끼', '개인찬', '굴비 (小)'], foot='※ 점심특선 메뉴입니다.'),
+    dict(id='myeongpum', tier='BEST 메뉴', rank='만족도 1위', name='명품굴비정식', price='30,000', img='hoe-flower',
          desc='신선한 회와 초밥, 굴비와 다양한 스끼가 함께 나오는 정성 가득한 한상 정식입니다.',
-         items=['회', '초밥', '굴비 (대)', '스끼']),
+         items=['회', '초밥', '굴비 (大)', '스끼']),
     dict(id='tteokgalbi', tier='대표 메뉴', rank='', name='수제 떡갈비 정식', price='30,000', img='tteokgalbi',
          desc='수제 떡갈비와 굴비, 초밥, 스끼가 함께 나오는 정성 가득한 한상 정식입니다.',
-         items=['수제 떡갈비', '굴비 (대)', '초밥', '스끼']),
+         items=['수제 떡갈비', '굴비 (大)', '초밥', '스끼']),
     dict(id='nakgul', tier='대표 메뉴', rank='판매 1위', name='낙굴 정식', price='40,000', img='course-nakgul',
          desc='목포를 대표하는 낙지와 굴비의 만남. 활어회와 굴비에 낙지탕탕이 또는 낙지호롱 중 하나를 골라 즐기는 상차림입니다.',
-         items=['활어회', '굴비 (대)', '낙지탕탕이 / 낙지호롱 (택1)']),
+         items=['활어회', '굴비 (大)', '낙지탕탕이 / 낙지호롱 (택1)']),
     dict(id='hongsam', tier='대표 메뉴', rank='', name='홍삼 정식', price='50,000', img='hongsam-samhap',
          desc='홍어삼합과 낙지, 회·초밥·굴비를 한 번에 즐기는 구성입니다.',
-         items=['홍어삼합', '낙지', '회', '초밥', '굴비 (대)']),
+         items=['홍어삼합', '낙지', '회', '초밥', '굴비 (大)']),
 ]
 
 SET_COURSES = [
     dict(id='set-yehyang', tier='예향정식 · 회 한정식', rank='', name='예향정식', price='', img='course-special',
          prices=[('3인~4인 상', '160,000'), ('4인~5인 상', '200,000')],
          desc='활어회를 중심으로 지역 특산물과 제철 음식으로 한상 차려진 회 한정식입니다.',
-         items=['활어회', '해산물 모둠', '초밥', '낙지', '홍어삼합', '수제 떡갈비', '모둠전', '굴비 1마리', '생선구이', '식사'],
-         extra='<b>4인~5인 상</b>은 전복구이가 더해지고, 생선구이는 큰 생선(돔구이)으로 준비합니다. 귀한 손님 접대에 추천드립니다.'),
+         items=None, sets=[('3인~4인 상', ['활어회', '해산물 모둠', '초밥', '낙지', '홍어삼합', '수제 떡갈비', '모둠전', '굴비 1마리', '생선구이', '식사']), ('4인~5인 상', ['활어회', '해산물 모둠', '초밥', '낙지', '홍어삼합', '수제 떡갈비', '모둠전', '전복구이', '굴비 1마리', '생선구이', '식사'])]),
 ]
 
 
@@ -244,9 +243,9 @@ home = f'''<section class="hero" aria-labelledby="hero-title">
 <p>한 끼를 풍성하게 채우는 목포의 맛</p>
 </div>
 <div class="menu-grid">
-<article class="menu-card mc-lunch"><span class="menu-index"><b>01</b> 점심특선</span><div class="menu-icon fish-icon" aria-hidden="true">魚</div><h3>목포식 굴비정식</h3><p>스끼 · 개인찬 · 굴비(소)</p><p class="menu-price">20,000원</p></article>
-<article class="menu-card mc-best"><span class="menu-index"><b>02</b> 만족도 1위</span><div class="menu-icon" aria-hidden="true">品</div><h3>명품 정식</h3><p>회 · 초밥 · 굴비(대) · 스끼</p><p class="menu-price">30,000원</p></article>
-<article class="menu-card mc-top"><span class="menu-index"><b>03</b> 판매 1위</span><div class="menu-icon" aria-hidden="true">珍</div><h3>낙굴 정식</h3><p>활어회 · 굴비(대) · 낙지탕탕이 / 낙지호롱 택1</p><p class="menu-price">40,000원</p></article>
+<article class="menu-card mc-lunch"><span class="menu-index"><b>01</b> 점심특선</span><div class="menu-icon fish-icon" aria-hidden="true">魚</div><h3>목포식 굴비정식</h3><p>스끼 · 개인찬 · 굴비(小)</p><p class="menu-price">20,000원</p></article>
+<article class="menu-card mc-best"><span class="menu-index"><b>02</b> 만족도 1위</span><div class="menu-icon" aria-hidden="true">品</div><h3>명품굴비정식</h3><p>회 · 초밥 · 굴비(大) · 스끼</p><p class="menu-price">30,000원</p></article>
+<article class="menu-card mc-top"><span class="menu-index"><b>03</b> 판매 1위</span><div class="menu-icon" aria-hidden="true">珍</div><h3>낙굴 정식</h3><p>활어회 · 굴비(大) · 낙지탕탕이 / 낙지호롱 택1</p><p class="menu-price">40,000원</p></article>
 </div>
 <p class="menu-note">수제 떡갈비 정식(30,000원), 홍삼 정식(50,000원), 예향정식(3인~4인 160,000원 · 4인~5인 200,000원)과 홍어삼합 등 단품 요리는 <a href="menu.html">전체 메뉴</a>에서 확인하세요.</p>
 </div>
@@ -453,8 +452,7 @@ def course_card(c, unit='', foot_base=''):
 <h3>{c['name']}{fish}</h3>
 {''.join(f'<p class="course-price"><small>{a}</small>{b}원</p>' for a, b in c['prices']) if c.get('prices') else f'<p class="course-price">' + (f'<small>{unit}</small>' if unit else '') + f"{c['price']}원</p>"}
 <p class="course-desc">{c['desc']}</p>
-{chips(c['items'])}
-{f'<p class="course-extra">{c["extra"]}</p>' if c.get('extra') else ''}
+{''.join(f'<p class="set-label">{lab}</p>' + chips(its, hl='전복구이') for lab, its in c['sets']) if c.get('sets') else chips(c['items'])}
 {f'<p class="course-foot">{(foot_base + ' ' + c.get('foot', '')).strip()}</p>' if (foot_base or c.get('foot')) else ''}
 </div>
 </article>
@@ -465,10 +463,10 @@ SET_NOTE = '※ 요리 구성과 생선 크기는 계절 및 재료 수급에 �
 set_cards = ''.join(course_card(c, unit='한상', foot_base=SET_NOTE) for c in SET_COURSES)
 
 tabs_data = [
-    ('nakgul', '낙굴 정식', '40,000원 · 판매 1위', 'course-nakgul', '목포를 대표하는 낙지와 굴비의 만남. 활어회와 굴비에 낙지탕탕이 또는 낙지호롱 중 하나를 골라 즐기는 상차림입니다.', ['활어회', '굴비 (대)', '낙지탕탕이 / 낙지호롱 (택1)']),
-    ('gulbi', '목포식 굴비정식', '20,000원 · 점심특선', 'gulbi-solo', '정갈하게 차려진 스끼와 개인찬에 해풍에 맛 들인 굴비 정식입니다.', ['스끼', '개인찬', '굴비 (소)']),
-    ('myeongpum', '명품 정식', '30,000원 · 만족도 1위', 'hoe-flower', '신선한 회와 초밥, 굴비와 다양한 스끼가 함께 나오는 정성 가득한 한상 정식입니다.', ['회', '초밥', '굴비 (대)', '스끼']),
-    ('set-yehyang', '예향정식', '3인~4인 160,000원 · 4인~5인 200,000원', 'course-special', '활어회를 중심으로 지역 특산물과 제철 음식으로 한상 차려진 회 한정식입니다. 4인~5인 상은 전복구이가 더해지고 생선구이는 큰 생선(돔구이)으로 준비합니다.', ['활어회', '해산물 모둠', '초밥', '낙지', '홍어삼합', '수제 떡갈비', '모둠전', '굴비 1마리', '생선구이', '식사']),
+    ('nakgul', '낙굴 정식', '40,000원 · 판매 1위', 'course-nakgul', '목포를 대표하는 낙지와 굴비의 만남. 활어회와 굴비에 낙지탕탕이 또는 낙지호롱 중 하나를 골라 즐기는 상차림입니다.', ['활어회', '굴비 (大)', '낙지탕탕이 / 낙지호롱 (택1)']),
+    ('gulbi', '목포식 굴비정식', '20,000원 · 점심특선', 'gulbi-solo', '정갈하게 차려진 스끼와 개인찬에 해풍에 맛 들인 굴비 정식입니다.', ['스끼', '개인찬', '굴비 (小)']),
+    ('myeongpum', '명품굴비정식', '30,000원 · 만족도 1위', 'hoe-flower', '신선한 회와 초밥, 굴비와 다양한 스끼가 함께 나오는 정성 가득한 한상 정식입니다.', ['회', '초밥', '굴비 (大)', '스끼']),
+    ('set-yehyang', '예향정식', '3인~4인 160,000원 · 4인~5인 200,000원', 'course-special', '활어회를 중심으로 지역 특산물과 제철 음식으로 한상 차려진 회 한정식입니다. 4인~5인 상은 기본 구성에 전복구이가 추가됩니다.', ['활어회', '해산물 모둠', '초밥', '낙지', '홍어삼합', '수제 떡갈비', '모둠전', '전복구이', '굴비 1마리', '생선구이', '식사']),
 ]
 tab_btns = ''.join(
     f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{n}</button>'
@@ -545,7 +543,6 @@ menu = inner_hero('menu-hero', 'OUR MENU', '메뉴 안내', '정갈한 한 상�
 </article>
 <ul class="price-list">
 <li class="price-row"><strong>계절메뉴 <span class="menu-badge">철따라 다를 수 있습니다</span><span class="sub">목포를 대표하는 9미, 제철에만 맛볼 수 있는 맞춤형 한상차림</span></strong><span class="price">40,000원</span></li>
-<li class="price-row"><strong>점심&amp;저녁) 명품굴비정식<span class="sub">활어회와 기본 스끼, 옛날 방식으로 손질하고 조리한 (특대) 굴비</span></strong><span class="price">30,000원</span></li>
 </ul>
 </div>
 </section>
@@ -558,7 +555,7 @@ menu = inner_hero('menu-hero', 'OUR MENU', '메뉴 안내', '정갈한 한 상�
 </section>
 '''
 page('menu.html', f'메뉴 안내 · 보리굴비 정식·낙굴 정식 | {NAME}',
-     '점심특선 목포식 굴비정식 20,000원 · 명품 정식 30,000원 · 수제 떡갈비 정식 30,000원 · 낙굴 정식 40,000원 · 홍삼 정식 50,000원, 예향정식 3인~4인 160,000원 · 4인~5인 200,000원, 홍어삼합·낙지탕탕이·연포탕, 프리미엄 한정식 도시락.', menu)
+     '점심특선 목포식 굴비정식 20,000원 · 명품굴비정식 30,000원 · 수제 떡갈비 정식 30,000원 · 낙굴 정식 40,000원 · 홍삼 정식 50,000원, 예향정식 3인~4인 160,000원 · 4인~5인 200,000원, 홍어삼합·낙지탕탕이·연포탕, 프리미엄 한정식 도시락.', menu)
 
 # ------------------------------------------------------------------ SPACE
 space = inner_hero('space-hero', 'OUR SPACE', '공간 안내', '함께하는 인원에 맞춰, 편안한 만남의 공간을 준비합니다.') + f'''
@@ -629,7 +626,7 @@ page('space.html', f'공간 안내 · 룸 · 단체석 | {NAME}',
 OCC = [
     ('meeting', 'MEETING', '상견례', '두 가족의 첫 만남을 정갈한 한 상으로.', 'abalone-new',
      '상견례처럼 격식이 필요한 자리를 룸에서 정성을 다해 모십니다. 풍부한 찬을 채운 정갈한 한식 상차림으로 두 가족의 첫 만남을 준비합니다.',
-     ['양가 인원과 희망 시간을 먼저 알려주세요.', '명품 정식, 낙굴 정식, 예향정식 등 메뉴를 미리 정해 두시면 편합니다.', '룸 이용은 예약 시 상담해 주세요.']),
+     ['양가 인원과 희망 시간을 먼저 알려주세요.', '명품굴비정식, 낙굴 정식, 예향정식 등 메뉴를 미리 정해 두시면 편합니다.', '룸 이용은 예약 시 상담해 주세요.']),
     ('family', 'FAMILY', '가족 모임', '온 가족이 둘러앉는 편안한 자리.', 'tteokgalbi',
      '생신, 기념일, 부모님 모시는 날. 유아의자가 마련되어 있고, 출입구와 좌석 모두 휠체어 이용이 가능합니다.',
      ['유아 의자·휠체어 이용이 필요하시면 말씀해 주세요.', '수제 떡갈비 정식도 준비되어 있습니다.', '식사 후 평화광장 산책을 추천합니다.']),
