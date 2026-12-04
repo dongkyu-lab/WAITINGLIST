@@ -531,7 +531,7 @@ menu = inner_hero('menu-hero', 'OUR MENU', '메뉴 안내', '정갈한 한 상�
 
 <section class="wrap inner-content">
 <section class="price-section" id="special" style="border-top:0;padding-top:0">
-<div class="price-title">{eyebrow('TAKE-OUT &amp; SEASON')}<h2>도시락 · 계절 메뉴</h2><p>행사·모임 도시락과 철따라 달라지는 한 상</p></div>
+<div class="price-title">{eyebrow('TAKE-OUT &amp; SEASON')}<h2>도시락 · 택배 · 계절 메뉴</h2><p>행사·모임 도시락, 보리굴비 택배, 철따라 달라지는 한 상</p></div>
 <div>
 <article class="course-card inline" id="dosirak">
 <figure><img src="assets/dosirak.webp" alt="목포 프리미엄 한정식 도시락" loading="lazy"></figure>
@@ -543,9 +543,18 @@ menu = inner_hero('menu-hero', 'OUR MENU', '메뉴 안내', '정갈한 한 상�
 {chips(['보리굴비', '낙지호롱', '수제 떡갈비'])}
 </div>
 </article>
+<article class="course-card inline" id="gulbi-delivery">
+<figure><img src="assets/gulbi-takeout.webp" alt="3분 간편 영광 찐 보리굴비 택배 상품" loading="lazy"></figure>
+<div class="course-body">
+<div class="course-top"><span class="course-tier">DELIVERY</span><span class="rank-badge">택배</span></div>
+<h3>3분 간편 영광 찐 보리굴비</h3>
+<p class="course-price"><a href="tel:{TEL}">전화 주문</a></p>
+<p class="course-desc">목포 예향 회 정식 주인장이 판매하는, 밥 한 공기 뚝딱 보리굴비. 집에서도 간편하게 즐기는 보리굴비를 택배로 보내드립니다.</p>
+<p class="course-foot">주문은 전화(061-262-9595)로 받습니다.</p>
+</div>
+</article>
 <ul class="price-list">
 <li class="price-row"><strong>계절메뉴 <span class="menu-badge">철따라 다를 수 있습니다</span><span class="sub">목포를 대표하는 9미, 제철에만 맛볼 수 있는 맞춤형 한상차림</span></strong><span class="price">40,000원</span></li>
-<li class="price-row"><strong>3분 간편 영광 찐 보리굴비 택배<span class="sub">집에서도 간편하게 즐기는 보리굴비, 전화로 주문받습니다</span></strong><span class="price"><a href="tel:{TEL}">전화 주문</a></span></li>
 </ul>
 </div>
 </section>
