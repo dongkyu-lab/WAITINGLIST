@@ -15,6 +15,8 @@ NAVER_BOOK = 'https://m.booking.naver.com/booking/6/bizes/640982'
 NAVER_FEED = 'https://m.place.naver.com/restaurant/1922092055/feed'
 INSTA = 'https://www.instagram.com/yehyang.061.262.9595/'
 BLOG = 'https://blog.naver.com/yehyang9595'
+FACEBOOK = 'https://www.facebook.com/114643464872470'
+THREADS = 'https://www.threads.com/@yehyang.061.262.9595'
 KAKAO_MAP = 'https://map.kakao.com/link/to/%EC%98%88%ED%96%A5%ED%95%9C%EC%A0%95%EC%8B%9D,34.794817,126.4299216'
 MOKPO_TOUR = 'https://www.mokpo.go.kr/tour/attraction/area?idx=80255&amp;mode=view'
 
@@ -101,7 +103,7 @@ def footer(extra_scripts=''):
 <div>
 <div class="footer-brand"><span class="footer-mark" aria-hidden="true">藝鄕</span>{NAME}</div>
 <p>{ADDR} · 예약 문의 <a href="tel:{TEL}">{TEL}</a><br>매일 11:00 – 21:00 · 브레이크타임 14:30 – 17:00 · 라스트오더 20:00</p>
-<p><a href="{NAVER_PLACE}" target="_blank" rel="noopener">네이버 플레이스</a> · <a href="{INSTA}" target="_blank" rel="noopener">인스타그램</a> · <a href="{BLOG}" target="_blank" rel="noopener">블로그</a> · <a href="{MOKPO_TOUR}" target="_blank" rel="noopener">목포문화관광</a></p>
+<p><a href="{NAVER_PLACE}" target="_blank" rel="noopener">네이버 플레이스</a> · <a href="{INSTA}" target="_blank" rel="noopener">인스타그램</a> · <a href="{BLOG}" target="_blank" rel="noopener">블로그</a> · <a href="{FACEBOOK}" target="_blank" rel="noopener">페이스북</a> · <a href="{THREADS}" target="_blank" rel="noopener">스레드</a> · <a href="{MOKPO_TOUR}" target="_blank" rel="noopener">목포문화관광</a></p>
 </div>
 <div class="footer-end">
 <a href="#top">맨 위로 ↑</a>
@@ -324,7 +326,7 @@ ld = {
     "openingHoursSpecification": [
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "14:30"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "17:00", "closes": "21:00"}],
-    "acceptsReservations": "True", "sameAs": [NAVER_PLACE, INSTA, BLOG]
+    "acceptsReservations": "True", "sameAs": [NAVER_PLACE, INSTA, BLOG, FACEBOOK, THREADS]
 }
 page('index.html', f'목포 한정식 · 보리굴비 맛집 | {NAME}',
      '목포 평화광장 예향한정식 공식 홈페이지. 남도음식명가 12년 연속 선정, 보리굴비 정식, 낙굴 정식, 코스 정식과 상견례·가족 모임 예약 안내.',
@@ -721,6 +723,8 @@ news = inner_hero('news-hero', 'NEWS &amp; NOTICE', '예향 소식', '새 메뉴
 <a class="button dark" href="{NAVER_FEED}" target="_blank" rel="noopener">네이버 소식 전체 보기</a>
 <a class="button pale" href="{INSTA}" target="_blank" rel="noopener">인스타그램</a>
 <a class="button pale" href="{BLOG}" target="_blank" rel="noopener">네이버 블로그</a>
+<a class="button pale" href="{FACEBOOK}" target="_blank" rel="noopener">페이스북</a>
+<a class="button pale" href="{THREADS}" target="_blank" rel="noopener">스레드</a>
 </div>
 </section>
 '''
