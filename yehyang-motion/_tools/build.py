@@ -545,6 +545,7 @@ menu = inner_hero('menu-hero', 'OUR MENU', '메뉴 안내', '정갈한 한 상�
 </article>
 <ul class="price-list">
 <li class="price-row"><strong>계절메뉴 <span class="menu-badge">철따라 다를 수 있습니다</span><span class="sub">목포를 대표하는 9미, 제철에만 맛볼 수 있는 맞춤형 한상차림</span></strong><span class="price">40,000원</span></li>
+<li class="price-row"><strong>3분 간편 영광 찐 보리굴비 택배<span class="sub">집에서도 간편하게 즐기는 보리굴비, 전화로 주문받습니다</span></strong><span class="price"><a href="tel:{TEL}">전화 주문</a></span></li>
 </ul>
 </div>
 </section>
@@ -604,7 +605,7 @@ space = inner_hero('space-hero', 'OUR SPACE', '공간 안내', '함께하는 인
 <div><b>휠체어 이용 가능</b><span>출입구 · 좌석</span></div>
 <div><b>유아의자</b><span>아이와 함께하는 식사</span></div>
 <div><b>남/녀 화장실 구분</b><span>남녀 화장실 분리</span></div>
-<div><b>포장</b><span>프리미엄 한정식 도시락</span></div>
+<div><b>포장 · 도시락</b><span>프리미엄 한정식 도시락</span></div>
 <div><b>콜키지 가능</b><span>병당 2만원 (최대 2병)</span></div>
 <div><b>결제수단</b><span>지역화폐(지류·카드·모바일) · 제로페이 · 간편결제</span></div>
 <div><b>반려동물</b><span>동반 불가</span></div>
@@ -637,13 +638,13 @@ OCC = [
      ['인원과 예산을 알려주시면 메뉴를 제안해 드립니다.', '콜키지 가능 (병당 20,000원, 최대 2병).', '평화광장 무료 공영주차장을 이용하세요.']),
     ('travel', 'TRAVEL', '목포 여행 식사', '목포에서의 하루에 맛있는 기억을 더하다.', 'course-nakgul',
      '목포 평화광장에서 1분 거리. 춤추는 바다분수, 해상케이블카, 삼학도 유람선 크루즈 등 인근 관광지와 함께 들르기 좋습니다.',
-     ['주말·여행 성수기에는 예약을 권장합니다.', '네이버 예약으로 날짜와 인원을 간편하게 정하세요.', '점심특선 목포식 굴비정식(20,000원)도 있습니다.']),
+     ['주말·여행 성수기에는 예약을 권장합니다.', '네이버 예약으로 날짜와 인원을 간편하게 정하세요.', '점심특선 목포식 굴비정식(20,000원)도 있습니다.', '보리굴비 택배로 여행의 맛을 집까지 이어가세요.']),
     ('yearend', 'YEAR END', '송년회 · 연말 모임', '올해의 마지막 모임, 정성 가득한 한 상으로.', 'store-room',
      '고마웠던 사람들과 한 해를 마무리하는 자리. 날짜와 인원을 알려주시면 자리와 메뉴를 상담해 드립니다.',
      ['단체석은 최소 2명부터 최대 90명까지 이용할 수 있습니다.', '예향정식(3인~4인 160,000원 · 4인~5인 200,000원)도 있습니다.', '네이버 예약 또는 전화로 예약해 주세요.']),
     ('dosirak', 'CATERING', '단체 · 행사 도시락', '정성 가득한 한 상을 도시락에.', 'dosirak',
      '고소한 보리굴비, 쫄깃한 낙지호롱, 육즙 가득 수제 떡갈비까지 세 가지 메인 요리를 하나에 담은 목포 프리미엄 한정식 도시락(20,000원). 각종 모임과 행사 도시락으로 즐겨보세요.',
-     ['수량과 받으실 날짜·시간을 전화로 알려주세요.', '포장 가능합니다.']),
+     ['수량과 받으실 날짜·시간을 전화로 알려주세요.', '대량 주문은 미리 상담해 주시면 좋습니다.', '포장 주문도 가능합니다.']),
 ]
 occ_html = ''
 for k, en, ko, tag, img, desc, checks in OCC:
@@ -791,7 +792,7 @@ visit = inner_hero('visit-hero', 'FIND US', '오시는 길', '소중한 분들�
 <details><summary>주차는 어디에 하나요?</summary><p>매장 1분 거리의 목포 평화광장 무료 공영 주차장을 이용하시면 됩니다.</p></details>
 <details><summary>아이 또는 어르신과 함께 방문하려면 무엇을 확인해야 하나요?</summary><p>유아의자가 있고, 출입구와 좌석 모두 휠체어 이용이 가능합니다. 반려동물은 동반하실 수 없습니다.</p></details>
 <details><summary>술을 가져가도 되나요?</summary><p>콜키지가 가능합니다. 주류 제한은 없으며, 병당 2만원(최대 2병)입니다.</p></details>
-<details><summary>포장이나 도시락 주문도 되나요?</summary><p>네. 포장이 가능하며, 목포 프리미엄 한정식 도시락(20,000원)도 있습니다. 수량과 날짜를 전화로 알려주세요.</p></details>
+<details><summary>포장이나 도시락 주문도 되나요?</summary><p>네. 목포 프리미엄 한정식 도시락(20,000원)과 포장, 보리굴비 택배 주문이 가능합니다. 수량과 날짜를 전화로 알려주세요.</p></details>
 </div>
 </section>
 '''
@@ -811,7 +812,7 @@ reservation = inner_hero('reservation-hero', 'RESERVATION', '예약 · 문의', 
 <div class="booking-grid">
 <div class="booking-card"><span>NAVER</span><h3>네이버 예약</h3><p>원하는 날짜와 시간, 인원을 골라 네이버에서 바로 예약하세요.</p><a class="button primary" href="{NAVER_BOOK}" target="_blank" rel="noopener">네이버 예약하기</a></div>
 <div class="booking-card"><span>CALL</span><h3>전화 예약</h3><p class="phone">{TEL}</p><p>상견례·단체 모임·연말 모임 등 상담이 필요한 예약은 전화로 문의해 주세요.</p><a class="button dark" href="tel:{TEL}">전화 걸기</a></div>
-<div class="booking-card"><span>TAKE-OUT</span><h3>도시락 · 포장</h3><p>포장이 가능합니다. 목포 프리미엄 한정식 도시락(20,000원)은 전화로 주문해 주세요.</p><a class="button pale" href="menu.html#special">메뉴 보기</a></div>
+<div class="booking-card"><span>TAKE-OUT</span><h3>도시락 · 택배 주문</h3><p>포장이 가능합니다. 목포 프리미엄 한정식 도시락과 영광 찐 보리굴비 택배는 전화로 주문받습니다.</p><a class="button pale" href="menu.html#special">메뉴 보기</a></div>
 </div>
 
 <div class="menu-intro" style="margin:110px 0 40px">
