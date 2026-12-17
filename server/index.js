@@ -5,12 +5,12 @@ import { existsSync,readFileSync } from 'node:fs';
 import { openStore } from './store.js';
 import { koreaClock } from './dates.js';
 import { createScheduler } from './scheduler.js';
-import {cleanCompany,changedCompany,insertCompany as insertIntoDB} from './company-data.js';
+import {cleanCompany,changedCompany,companyRow,insertCompany as insertIntoDB} from './company-data.js';
 import {createAutoSheetReader,fetchSheetRows,rememberSheetDeletion} from './auto-sheet.js';
 import {createCloudAPI} from './cloud-api.js';
 import {cloudError} from './firebase-workspace.js';
 import {createSheetReviewStore,localSheetCompanies,planSheetUpdates,sheetFields,applyLocalSheetUpdates} from './sheet-review.js';
-import {inferSheetMapping,companiesFromRows} from './sheet-data.js';
+import {inferSheetMapping,companiesFromRows,MAX_SHEET_COMPANIES} from './sheet-data.js';
 
 const app=express(), production=process.env.NODE_ENV==='production';
 const desktop=process.env.WAITINGLIST_DESKTOP==='1';
@@ -74,14 +74,14 @@ app.post('/api/logout',(req,res)=>{
   res.setHeader('Set-Cookie','flow_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'); res.json({ok:true});
 });
 const insertCompany=c=>insertIntoDB(db,c);
-app.get('/api/companies',(_,res)=>res.json({companies:db.prepare('SELECT * FROM companies ORDER BY endDate,name').all(),today:koreaClock().today,sheetAuto:autoSheet.status()}));
+app.get('/api/companies',(_,res)=>res.json({companies:db.prepare('SELECT * FROM companies ORDER BY endDate,name').all().map(companyRow),today:koreaClock().today,sheetAuto:autoSheet.status()}));
 app.post('/api/companies',(req,res)=>{const c=cleanCompany(req.body); const id=insertCompany(c);res.status(201).json({id});});
 app.put('/api/companies/:id',(req,res)=>{
   const old=db.prepare('SELECT * FROM companies WHERE id=?').get(req.params.id);
   if(!old) return res.status(404).json({error:'업체를 찾을 수 없습니다.'});
   if(req.body.updatedAt!==old.updatedAt) return res.status(409).json({error:'다른 사용자가 수정했습니다. 창을 닫고 새로고침한 뒤 다시 수정해 주세요.'});
-  const c=changedCompany(old,req.body);
-  db.prepare('UPDATE companies SET name=?,category=?,mainKeyword=?,manager=?,contact=?,startDate=?,endDate=?,notes=?,updatedAt=? WHERE id=?').run(c.name,c.category,c.mainKeyword,c.manager,c.contact,c.startDate,c.endDate,c.notes,new Date().toISOString(),old.id);
+  const c=changedCompany(companyRow(old),req.body);
+  db.prepare('UPDATE companies SET name=?,category=?,mainKeyword=?,manager=?,contact=?,startDate=?,endDate=?,notes=?,amount=?,waiting=?,payments=?,updatedAt=? WHERE id=?').run(c.name,c.category,c.mainKeyword,c.manager,c.contact,c.startDate,c.endDate,c.notes,c.amount,c.waiting?1:0,JSON.stringify(c.payments),new Date().toISOString(),old.id);
   res.json({ok:true});
 });
 app.delete('/api/companies/:id',(req,res)=>{const c=db.prepare('SELECT * FROM companies WHERE id=?').get(req.params.id);if(c)rememberSheetDeletion(db,c);db.prepare('DELETE FROM companies WHERE id=?').run(req.params.id);res.json({ok:true});});
@@ -89,7 +89,7 @@ app.get('/api/notifications',(_,res)=>res.json(db.prepare('SELECT * FROM notific
 app.post('/api/notifications/read',(_,res)=>{db.prepare('UPDATE notifications SET readAt=? WHERE readAt IS NULL').run(new Date().toISOString());res.json({ok:true});});
 app.get('/api/settings',(_,res)=>res.json({timezone:'Asia/Seoul',hours:[9,12,15],channel:'in-app',lastImport:db.prepare("SELECT value FROM settings WHERE key='lastImport'").get()?.value||null,protected:Boolean(password),desktop,sheetAuto:autoSheet.status()}));
 app.get('/api/sheet/preview',async(_,res)=>{
-  try {res.json({rows:await fetchSheetRows(),source:'현재진행업체NEW!A1:G50'});}
+  try {res.json({rows:await fetchSheetRows(),source:'현재진행업체NEW · 플레이스 등 진행'});}
   catch {res.status(502).json({error:'Google Sheets 연결에 실패했습니다. 저장된 데이터는 유지됩니다.'});}
 });
 app.post('/api/sheet/read',async(_,res)=>{
@@ -102,7 +102,7 @@ app.post('/api/sheet/read',async(_,res)=>{
 app.post('/api/sheet/apply',(req,res)=>{const result=applyLocalSheetUpdates(db,sheetReviews.select(req.body.reviewId,req.body.selected));sheetReviews.clear();res.json(result);});
 app.post('/api/import',(req,res)=>{
   const rows=req.body.companies;
-  if(!Array.isArray(rows)||!rows.length||rows.length>49) return res.status(400).json({error:'헤더를 제외한 최대 49개 업체만 가져올 수 있습니다.'});
+  if(!Array.isArray(rows)||!rows.length||rows.length>MAX_SHEET_COMPANIES) return res.status(400).json({error:`헤더를 제외한 최대 ${MAX_SHEET_COMPANIES}개 업체만 가져올 수 있습니다.`});
   const valid=rows.map(c=>cleanCompany({...c,notes:''}));
   let added=0,skipped=0;
   db.exec('BEGIN');

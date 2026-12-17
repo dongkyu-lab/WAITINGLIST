@@ -19,6 +19,9 @@ export function openStore(path) {
   const columns=new Set(db.prepare('PRAGMA table_info(companies)').all().map(c=>c.name));
   if(!columns.has('mainKeyword')) db.exec("ALTER TABLE companies ADD COLUMN mainKeyword TEXT NOT NULL DEFAULT ''");
   if(!columns.has('existingEndDate')) db.exec("ALTER TABLE companies ADD COLUMN existingEndDate TEXT NOT NULL DEFAULT ''");
+  if(!columns.has('amount')) db.exec("ALTER TABLE companies ADD COLUMN amount INTEGER NOT NULL DEFAULT 0");
+  if(!columns.has('waiting')) db.exec("ALTER TABLE companies ADD COLUMN waiting INTEGER NOT NULL DEFAULT 0");
+  if(!columns.has('payments')) db.exec("ALTER TABLE companies ADD COLUMN payments TEXT NOT NULL DEFAULT '[]'");
   if(!db.prepare("SELECT value FROM settings WHERE key='derived-end-date-v1'").get()) {
     db.exec('BEGIN');
     try {

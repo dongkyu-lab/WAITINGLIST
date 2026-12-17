@@ -18,9 +18,23 @@ export function cloudError(error){
   return new CloudError('공유 서버에 연결하지 못했습니다. 저장 여부를 확인한 뒤 다시 시도해 주세요.');
 }
 // Store only manual end-date overrides. Older records derive start +30 as before.
-const persisted=(input,previous=null)=>{try{const c=previous?changedCompany(previous,input):cleanCompany(input);if(c.endDate===(c.startDate?addDays(c.startDate,30):''))delete c.endDate;return c;}catch(error){throw new CloudError(error.message,400,'invalid-input');}};
-const cloudPatch=(data,old)=>({...data,...(Object.hasOwn(old,'endDate')&&!Object.hasOwn(data,'endDate')?{endDate:deleteField()}:{})});
-const dateWriteError=(error,data)=>{if(Object.hasOwn(data,'endDate')&&String(error.code).includes('permission-denied'))throw new CloudError('종료일을 공유하려면 관리자가 설정의 ‘종료일 수정 사용 설정’에서 최신 Firebase 규칙을 한 번 게시해야 합니다.',403,'end-date-rules');throw error;};
+// Amount, waiting state and payment history are written only when set, so plain
+// edits keep working on workspaces whose rules predate these fields.
+const OPTIONAL_FIELDS=['endDate','amount','waiting','payments'];
+const persisted=(input,previous=null)=>{try{
+  const c=previous?changedCompany(previous,input):cleanCompany(input);
+  if(c.endDate===(c.startDate?addDays(c.startDate,30):''))delete c.endDate;
+  if(!c.amount)delete c.amount;if(!c.waiting)delete c.waiting;if(!c.payments.length)delete c.payments;
+  return c;
+}catch(error){throw new CloudError(error.message,400,'invalid-input');}};
+const cloudPatch=(data,old)=>({...data,...Object.fromEntries(OPTIONAL_FIELDS.filter(key=>Object.hasOwn(old,key)&&!Object.hasOwn(data,key)).map(key=>[key,deleteField()]))});
+const dateWriteError=(error,data)=>{
+  if(String(error?.code).includes('permission-denied')){
+    if(['amount','waiting','payments'].some(key=>Object.hasOwn(data,key)))throw new CloudError('마케팅 금액·연장대기·입금 기록을 공유하려면 관리자가 ‘관리자 메뉴 → 서버 규칙 업데이트’에서 최신 Firebase 규칙을 한 번 게시해야 합니다.',403,'marketing-rules');
+    if(Object.hasOwn(data,'endDate'))throw new CloudError('종료일을 공유하려면 관리자가 ‘관리자 메뉴 → 서버 규칙 업데이트’에서 최신 Firebase 규칙을 한 번 게시해야 합니다.',403,'end-date-rules');
+  }
+  throw error;
+};
 const seedId=c=>'sheet-'+createHash('sha256').update(JSON.stringify([c.name,c.startDate])).digest('hex');
 export class FirebaseWorkspace {
   constructor(config,{emulator=null,onChange=()=>{},onLock=()=>{}}={}){

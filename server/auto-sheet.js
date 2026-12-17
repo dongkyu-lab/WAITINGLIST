@@ -3,7 +3,7 @@ import {sanitizeSheetRows,inferSheetMapping,companiesFromRows} from './sheet-dat
 import {cleanCompany,insertCompany} from './company-data.js';
 import {localSheetCompanies,sheetTarget} from './sheet-review.js';
 
-export const SHEET_URL='https://docs.google.com/spreadsheets/d/1r_XoTBynA9_oWg9D3dzg18a5V3s1tej7R_7sapnGwII/gviz/tq?'+new URLSearchParams({tqx:'out:csv',sheet:'현재진행업체NEW',range:'A1:G50'});
+export const SHEET_URL='https://docs.google.com/spreadsheets/d/1r_XoTBynA9_oWg9D3dzg18a5V3s1tej7R_7sapnGwII/gviz/tq?'+new URLSearchParams({tqx:'out:csv',sheet:'현재진행업체NEW',range:'A1:G300'});
 const sourceKey=c=>JSON.stringify([c.name,c.startDate]);
 
 export async function fetchSheetRows(signal) {

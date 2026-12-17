@@ -51,6 +51,27 @@ test('real Firebase emulators: different Google accounts share data; rules, conf
     assert.equal(owner.companies().find(c=>c.id===id).endDate,'2026-12-01');
     await assert.rejects(owner.update(id,{...c,notes:'오래된 화면 덮어쓰기'}),e=>e.status===409);
   });
+  await t.test('marketing amount, extension waiting state and payment history sync between accounts and survive old-style edits',async()=>{
+    const {id}=await owner.add({name:'금액 업체',startDate:'2026-12-01',category:'플레이스+저인망 90',amount:'1,650,000'});
+    await waitFor(()=>editor.companies().some(c=>c.id===id),'Amount company did not sync');
+    let c=editor.companies().find(c=>c.id===id);assert.equal(c.amount,1650000);assert.equal(c.waiting,false);assert.deepEqual(c.payments,[]);
+    const payment={id:'p1',paidAt:'2026-12-01',amount:1650000,product:'플레이스+저인망 90',startDate:'2026-12-01',endDate:'2026-12-31',note:''};
+    await editor.update(id,{...c,waiting:true,payments:[payment]});
+    await waitFor(()=>owner.companies().find(c=>c.id===id)?.waiting===true,'Waiting state did not sync');
+    c=owner.companies().find(c=>c.id===id);assert.deepEqual(c.payments,[payment]);assert.equal(c.amount,1650000);
+    // A client that does not know the new fields only sends the old fields; the stored values remain.
+    const ref=owner.ref('companies/'+id),raw=(await getDocFromServer(ref)).data();
+    await updateDoc(ref,{notes:'구버전 PC 메모',version:raw.version+1,updatedAt:serverTimestamp()});
+    await waitFor(()=>owner.companies().find(c=>c.id===id)?.notes==='구버전 PC 메모','Old-style edit did not sync');
+    c=owner.companies().find(c=>c.id===id);assert.equal(c.amount,1650000);assert.equal(c.waiting,true);assert.equal(c.payments.length,1);
+    await owner.update(id,{...c,waiting:false,amount:0,payments:[]});
+    await waitFor(()=>editor.companies().find(c=>c.id===id)?.waiting===false,'Clearing waiting did not sync');
+    const cleared=(await getDocFromServer(ref)).data();assert.equal('amount' in cleared,false);assert.equal('waiting' in cleared,false);assert.equal('payments' in cleared,false);
+    await assert.rejects(updateDoc(ref,{amount:-1,version:cleared.version+1,updatedAt:serverTimestamp()}));
+    await assert.rejects(updateDoc(ref,{waiting:'yes',version:cleared.version+1,updatedAt:serverTimestamp()}));
+    await assert.rejects(updateDoc(ref,{payments:Array.from({length:101},()=>({})),version:cleared.version+1,updatedAt:serverTimestamp()}));
+    await owner.remove(id,{updatedAt:String(cleared.version)});
+  });
   await t.test('server rules reject arbitrary revision overwrite, privilege escalation and owner removal',async()=>{
     await assert.rejects(setDoc(editor.ref('members/outsider@example.test'),{email:'outsider@example.test',role:'editor',createdAt:serverTimestamp()}));
     await assert.rejects(setDoc(editor.ref('members/editor@example.test'),{email:'editor@example.test',role:'owner',createdAt:serverTimestamp()}));

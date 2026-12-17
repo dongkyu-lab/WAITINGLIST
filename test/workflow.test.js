@@ -46,8 +46,8 @@ test('actual sheet headers and short dates import products and keywords, preserv
   assert.equal(parseSheetDate('26.10.2'),'2026-10-02');
   assert.throws(()=>parseSheetDate('26.2.30'));
   assert.throws(()=>companiesFromRows(rows,{...mapping,mainKeyword:'6'}));
-  const many=[rows[0],...Array.from({length:60},(_,i)=>[String(i),'','26.10.19','','상품','키워드','원본'])];
-  assert.equal(companiesFromRows(many,inferSheetMapping(many)).length,49);
+  const many=[rows[0],...Array.from({length:250},(_,i)=>[String(i),'','26.10.19','','상품','키워드','원본'])];
+  assert.equal(companiesFromRows(many,inferSheetMapping(many)).length,200);
 });
 test('old databases migrate without losing notes or old end dates and migration repeats safely',()=>{
   const dir=mkdtempSync(join(tmpdir(),'flow-migration-')),path=join(dir,'old.sqlite');

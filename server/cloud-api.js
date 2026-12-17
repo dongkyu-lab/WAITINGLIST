@@ -4,9 +4,10 @@ import {join,dirname} from 'node:path';
 import {FirebaseWorkspace,cloudError} from './firebase-workspace.js';
 import {validateCloudConfig,CloudError} from './cloud-config.js';
 import {openStore} from './store.js';
+import {companyRow} from './company-data.js';
 import {koreaClock} from './dates.js';
 import {fetchSheetRows} from './auto-sheet.js';
-import {sanitizeSheetRows,inferSheetMapping,companiesFromRows} from './sheet-data.js';
+import {sanitizeSheetRows,inferSheetMapping,companiesFromRows,MAX_SHEET_COMPANIES} from './sheet-data.js';
 import {createSheetReviewStore,sheetFields} from './sheet-review.js';
 
 export function createCloudAPI({legacyPath,legacyStore,workspaceFactory=config=>new FirebaseWorkspace(config),fetchRows=fetchSheetRows}={}){
@@ -16,8 +17,8 @@ export function createCloudAPI({legacyPath,legacyStore,workspaceFactory=config=>
   const status=()=>({provider:'google',protected:true,authenticated:Boolean(workspace?.profile),configured:Boolean(config),user:workspace?.profile||null,error:authError});
   function syncLocal(companies){
     if(!db)return;db.exec('BEGIN');
-    try{db.exec('DELETE FROM companies');const insert=db.prepare('INSERT INTO companies(id,name,category,mainKeyword,manager,contact,startDate,endDate,notes,existingEndDate,createdAt,updatedAt) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)');
-      for(const c of companies)insert.run(c.id,c.name,c.category,c.mainKeyword,c.manager,c.contact,c.startDate,c.endDate,c.notes,c.existingEndDate,c.createdAt,c.updatedAt);
+    try{db.exec('DELETE FROM companies');const insert=db.prepare('INSERT INTO companies(id,name,category,mainKeyword,manager,contact,startDate,endDate,notes,existingEndDate,amount,waiting,payments,createdAt,updatedAt) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+      for(const c of companies)insert.run(c.id,c.name,c.category,c.mainKeyword,c.manager,c.contact,c.startDate,c.endDate,c.notes,c.existingEndDate,c.amount||0,c.waiting?1:0,JSON.stringify(c.payments||[]),c.createdAt,c.updatedAt);
       for(const n of workspace?.notifications()||[])db.prepare('INSERT OR REPLACE INTO notifications(slot,payload,createdAt,readAt) VALUES(?,?,?,?)').run(n.slot,JSON.stringify(n.companies),n.createdAt,n.readAt);
       db.exec('COMMIT');
     }catch(e){db.exec('ROLLBACK');throw e;}
@@ -79,8 +80,8 @@ export function createCloudAPI({legacyPath,legacyStore,workspaceFactory=config=>
   router.post('/notifications/read',async(_,res)=>res.json(await workspace.markNotificationsRead()));
   router.post('/sheet/read',async(_,res)=>{const state=await readSheet({review:true});res.status(state.status==='error'?502:200).json(state);});
   router.post('/sheet/apply',async(req,res)=>{const result=await workspace.applySheetUpdates(reviews.select(req.body.reviewId,req.body.selected));reviews.clear();res.json(result);});
-  router.get('/sheet/preview',async(_,res)=>res.json({rows:await fetchSheetRows(),source:'현재진행업체NEW!A1:G50'}));
-  router.post('/import',async(req,res)=>{if(!Array.isArray(req.body.companies)||!req.body.companies.length||req.body.companies.length>49)throw new CloudError('최대 49개 업체만 가져올 수 있습니다.',400);res.json(await workspace.importCompanies(req.body.companies));});
+  router.get('/sheet/preview',async(_,res)=>res.json({rows:await fetchSheetRows(),source:'현재진행업체NEW · 플레이스 등 진행'}));
+  router.post('/import',async(req,res)=>{if(!Array.isArray(req.body.companies)||!req.body.companies.length||req.body.companies.length>MAX_SHEET_COMPANIES)throw new CloudError(`최대 ${MAX_SHEET_COMPANIES}개 업체만 가져올 수 있습니다.`,400);res.json(await workspace.importCompanies(req.body.companies));});
   router.get('/members',async(_,res)=>res.json({members:await workspace.members()}));
   router.post('/members',async(req,res)=>res.json(await workspace.addMember(req.body.email)));
   router.delete('/members/:email',async(req,res)=>res.json(await workspace.removeMember(req.params.email)));
@@ -91,7 +92,7 @@ export function createCloudAPI({legacyPath,legacyStore,workspaceFactory=config=>
   });
   router.post('/legacy/import',async(req,res)=>{
     if(workspace.profile.role!=='owner'||req.body.confirm!==true)throw new CloudError('관리자가 기존 PC 데이터 공유를 확인해 주세요.',403);
-    const rows=legacyStore?.prepare('SELECT * FROM companies').all()||[];if(rows.length>300)throw new CloudError('기존 데이터가 너무 많습니다. 관리자에게 문의해 주세요.',400);
+    const rows=(legacyStore?.prepare('SELECT * FROM companies').all()||[]).map(companyRow);if(rows.length>300)throw new CloudError('기존 데이터가 너무 많습니다. 관리자에게 문의해 주세요.',400);
     res.json(await workspace.importLegacy(rows));
   });
   router.use((req,res)=>res.status(404).json({error:'요청을 찾을 수 없습니다.'}));

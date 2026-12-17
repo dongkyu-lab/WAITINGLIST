@@ -1,6 +1,6 @@
 {
   "name": "waitinglist-studio",
-  "version": "1.1.0-rc.5",
+  "version": "1.2.0-rc.1",
   "private": true,
   "type": "module",
   "engines": {

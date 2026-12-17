@@ -44,6 +44,6 @@ test('each sheet request bypasses cached CSV while keeping the exact tab/range a
   const calls=[];t.mock.method(globalThis,'fetch',async(url,options)=>{calls.push({url:new URL(url),options});return {ok:true,text:async()=>header.join(',')+'\n업체,,26.10.01,,상품,키워드,제외할 메모'};});
   const a=await fetchSheetRows();await fetchSheetRows();
   assert.notEqual(calls[0].url.href,calls[1].url.href);
-  for(const {url,options} of calls){assert.equal(url.searchParams.get('sheet'),'현재진행업체NEW');assert.equal(url.searchParams.get('range'),'A1:G50');assert.equal(options.cache,'no-store');}
+  for(const {url,options} of calls){assert.equal(url.searchParams.get('sheet'),'현재진행업체NEW');assert.equal(url.searchParams.get('range'),'A1:G300');assert.equal(options.cache,'no-store');}
   assert.equal(a[1][6],'');
 });
